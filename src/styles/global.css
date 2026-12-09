@@ -1,0 +1,324 @@
+@import "tailwindcss";
+@import "./fonts.css";
+@import "./tokens.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--color-bg-sand);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-bg-sand);
+  color: var(--color-text-body);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* Page vertical rhythm: 100px gap between sections */
+.luxy-page {
+  display: flex;
+  flex-direction: column;
+  gap: 100px;
+  width: 100%;
+  background-color: var(--color-bg-sand);
+  overflow-x: clip;
+}
+
+@media (max-width: 809.98px) {
+  .luxy-page {
+    gap: 72px;
+  }
+}
+
+/* Editorial Eyebrows */
+.luxy-eyebrow-gold {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 17px;
+  letter-spacing: 27px;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.luxy-eyebrow-dark-gold {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 17px;
+  letter-spacing: 27px;
+  text-transform: uppercase;
+  color: var(--color-gold-dark);
+}
+
+@media (max-width: 809.98px) {
+  .luxy-eyebrow-gold,
+  .luxy-eyebrow-dark-gold {
+    font-size: 13px;
+    line-height: 16px;
+    letter-spacing: 12px;
+  }
+}
+
+/* Rolling Pill Button (matches Framer BG2 fill + stacked vertical text roll) */
+.luxy-pill-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 52px;
+  min-width: 180px;
+  padding: 0 28px;
+  border-radius: 1000px;
+  overflow: hidden;
+  transition: border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.luxy-pill-btn .luxy-btn-fill {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 240px;
+  height: 240px;
+  border-radius: 1000px;
+  transform: translate(-50%, 0) scale(0.35);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.luxy-pill-btn:hover .luxy-btn-fill,
+.luxy-pill-btn:focus-visible .luxy-btn-fill {
+  transform: translate(-50%, -62%) scale(1.25);
+}
+
+.luxy-pill-btn .luxy-btn-label-wrap {
+  position: relative;
+  z-index: 1;
+  height: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.luxy-pill-btn .luxy-btn-label-track {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.luxy-pill-btn:hover .luxy-btn-label-track,
+.luxy-pill-btn:focus-visible .luxy-btn-label-track {
+  transform: translateY(-20px);
+}
+
+.luxy-pill-btn .luxy-btn-label {
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 19.6px;
+  letter-spacing: 0.14px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Rolling 48px Serif Nav / Footer Links */
+.luxy-roll-link {
+  position: relative;
+  display: inline-flex;
+  height: 48px;
+  overflow: hidden;
+  align-items: flex-start;
+}
+
+.luxy-roll-link-track {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.luxy-roll-link:hover .luxy-roll-link-track,
+.luxy-roll-link:focus-visible .luxy-roll-link-track {
+  transform: translateY(-48px);
+}
+
+.luxy-roll-link-item {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  font-family: var(--font-serif);
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 48px;
+}
+
+/* Service Card Hover Slide Reveal */
+.service-card-overlay-default {
+  background: linear-gradient(rgba(186, 221, 255, 0) 50.3448%, rgba(66, 33, 0, 0.8) 100%);
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.service-card-overlay-hover {
+  background: linear-gradient(rgba(80, 48, 17, 0.85) 0%, rgba(80, 48, 17, 0.88) 100%);
+  opacity: 0;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.service-card:hover .service-card-overlay-hover,
+.service-card:focus-visible .service-card-overlay-hover {
+  opacity: 1;
+}
+
+.service-card:hover .service-card-overlay-default,
+.service-card:focus-visible .service-card-overlay-default {
+  opacity: 0;
+}
+
+.service-card-title {
+  transform: translateY(0);
+  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.service-card:hover .service-card-title,
+.service-card:focus-visible .service-card-title {
+  transform: translateY(-356px);
+}
+
+.service-card-content {
+  position: absolute;
+  inset: 0;
+  padding: 28px 36px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  transform: translateX(-240px);
+  opacity: 0;
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.42s ease;
+}
+
+.service-card:hover .service-card-content,
+.service-card:focus-visible .service-card-content {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.service-card-img {
+  transform: scale(1);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.service-card:hover .service-card-img,
+.service-card:focus-visible .service-card-img {
+  transform: scale(1.04);
+}
+
+@media (max-width: 809.98px) {
+  .service-card-content {
+    padding: 24px 28px 28px;
+  }
+
+  .service-card:hover .service-card-title,
+  .service-card:focus-visible .service-card-title {
+    transform: translateY(-230px);
+  }
+}
+
+/* Booking Form Input Focus Line */
+.booking-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 12px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.2em;
+  letter-spacing: 0.04em;
+  color: var(--color-bg-sand);
+  outline: none;
+  transition: border-color 0.25s ease;
+}
+
+.booking-input::placeholder {
+  color: var(--color-input-placeholder);
+}
+
+.booking-input:focus {
+  border-bottom-color: var(--color-bg-cream);
+}
+
+.booking-select {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 12px 32px 12px 12px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.2em;
+  letter-spacing: 0.04em;
+  color: var(--color-bg-sand);
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.25s ease;
+}
+
+.booking-select:focus {
+  border-bottom-color: var(--color-bg-cream);
+}
+
+.booking-select option {
+  background-color: #422100;
+  color: #fff9f2;
+}
+
+.booking-select optgroup {
+  background-color: #2b1501;
+  color: #d4be6e;
+  font-weight: 700;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

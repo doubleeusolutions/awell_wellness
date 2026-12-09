@@ -1,0 +1,37 @@
+:root {
+  /* Palette Tokens (extracted from reference DOM) */
+  --color-bg-sand: #d9cbbc;
+  --color-bg-cream: #fff9f2;
+  --color-bg-espresso: #1c1004;
+  --color-bg-umber: #503011;
+  --color-bg-umber-deep: #422100;
+  --color-primary-brown: #8b5524;
+  --color-text-body: #473d33;
+  --color-text-muted: rgba(13, 6, 0, 0.6);
+  --color-text-light: #d9cbbc;
+  --color-text-light-alt: #d9c9b8;
+  --color-white: #ffffff;
+  --color-gold: #d4be6e;
+  --color-gold-dark: #947704;
+  --color-input-placeholder: #999999;
+
+  /* Typography Families */
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Lato", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-geist: "Geist", "Lato", sans-serif;
+  --font-inter: "Inter", "Lato", sans-serif;
+
+  /* Spacing & Layout */
+  --section-gap: 100px;
+  --container-padding-desktop: 100px;
+  --container-padding-tablet: 40px;
+  --container-padding-mobile: 24px;
+  --max-content-width: 1400px;
+
+  /* Radii */
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 30px;
+  --radius-pill: 1000px;
+}
